@@ -103,6 +103,8 @@ GEM
     factory_bot_rails (6.5.0)
       factory_bot (~> 6.5)
       railties (>= 6.1.0)
+    faker (3.5.2)
+      i18n (>= 1.8.11, < 2)
     globalid (1.2.1)
       activesupport (>= 6.1)
     goldiloader (5.4.0)
@@ -304,12 +306,16 @@ GEM
     simplecov_json_formatter (0.1.4)
     stringio (3.1.7)
     thor (1.4.0)
+    timeliness (0.5.3)
     timeout (0.4.3)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     unicode-display_width (3.1.4)
       unicode-emoji (~> 4.0, >= 4.0.4)
     unicode-emoji (4.0.4)
+    validates_timeliness (7.1.0)
+      activemodel (>= 7.0.0, < 8)
+      timeliness (>= 0.3.10, < 1)
     websocket-driver (0.8.0)
       base64
       websocket-extensions (>= 0.1.0)
@@ -332,6 +338,7 @@ DEPENDENCIES
   bootsnap
   brakeman (~> 6.1)
   factory_bot_rails (~> 6.4)
+  faker (~> 3.2)
   goldiloader (~> 5.2)
   pg (~> 1.6)
   pry-byebug (~> 3.10)
@@ -347,6 +354,7 @@ DEPENDENCIES
   shoulda-matchers (~> 6.2)
   simplecov
   tzinfo-data
+  validates_timeliness (~> 7.1)
 
 RUBY VERSION
    ruby 3.2.0p0

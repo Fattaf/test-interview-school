@@ -9,6 +9,7 @@ gem 'puma', '>= 5.0'
 gem 'rails', '~> 7.1.5', '>= 7.1.5.1'
 
 gem 'goldiloader', '~> 5.2'
+gem 'validates_timeliness', '~> 7.1'
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: %i[windows jruby]
@@ -32,7 +33,8 @@ end
 
 group :test do
   gem 'factory_bot_rails', '~> 6.4'
-  gem 'rspec-rails', '~> 6.1.3'
+  gem 'faker', '~> 3.2'
+  gem 'rspec-rails', '~> 6.1.3', require: false
   gem 'shoulda-matchers', '~> 6.2'
   gem 'simplecov', require: false
 end
