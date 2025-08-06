@@ -105,6 +105,9 @@ GEM
       railties (>= 6.1.0)
     globalid (1.2.1)
       activesupport (>= 6.1)
+    goldiloader (5.4.0)
+      activerecord (>= 6.1, < 8.1)
+      activesupport (>= 6.1, < 8.1)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
     io-console (0.8.1)
@@ -329,7 +332,8 @@ DEPENDENCIES
   bootsnap
   brakeman (~> 6.1)
   factory_bot_rails (~> 6.4)
-  pg
+  goldiloader (~> 5.2)
+  pg (~> 1.6)
   pry-byebug (~> 3.10)
   puma (>= 5.0)
   rails (~> 7.1.5, >= 7.1.5.1)
