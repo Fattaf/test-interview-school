@@ -23,12 +23,13 @@ end
 
 group :development do
   gem 'brakeman', '~> 6.1'
-  gem 'rubocop', '~> 1.59'
-  gem 'rubocop-performance', '~> 1.19'
-  gem 'rubocop-rails', '~> 2.19'
-  gem 'rubocop-rake', '~> 0.6'
-  gem 'rubocop-rspec', '~> 2.23'
-  gem 'rubocop-thread_safety', '~> 0.5'
+  gem 'rubocop', '= 1.65', require: false
+  gem 'rubocop-factory_bot', '~> 2.26.1', require: false
+  gem 'rubocop-performance', '~> 1.21.1', require: false
+  gem 'rubocop-rails', '~> 2.25', require: false
+  gem 'rubocop-rspec', '~> 3.0.3', require: false
+  gem 'rubocop-rspec_rails', '~> 2.30.0', require: false
+  gem 'rubocop-thread_safety', '~> 0.5', require: false
 end
 
 group :test do
