@@ -41,9 +41,6 @@
 .cursor
 .claude
 CLAUDE.md
-.rubocop.yml
-.rubocop_todo.yml
-.rubocop.yml
 .ruby-gemset
 .rspec
 .rspec_status
