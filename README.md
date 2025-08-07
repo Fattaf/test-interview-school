@@ -1,4 +1,4 @@
-# Goji Labs Interview Take-Home Project
+# Interview Take-Home Project
 
 ## Overview
 For our technical interview, we want you to build the foundation for a university course scheduling system. There should be teachers, subjects, classrooms, students, and another model called sections. A section represents a teacher teaching a subject in a specific classroom at a specfic time with students who attend the class. Think of it like the join model between all the other entities, and with specific times. Some sections are taught only on Monday, Wednesday, and Friday, others are only taught on Tuesdays and Thursdays, and some are every day. Sections typically are 50 minutes long, but they can also be 80 minutes. The earliest sections start at 7:30am and the latest ones end at 10pm.
@@ -15,3 +15,27 @@ This is meant as a backend-only take home test project. You will not be scored o
 
 ## Time Constraints
 Do not spend more than 4 hours implementing the goals above. It's not mandatory that the goals above are 100% working, due to the time constraint, we're most interested in seeing your best work. Write this code as if you're contributing to a larger project with multiple developers who will critique your work. If you're running out of time and something isn't funcional yet, that's okay, make sure that whatever is functional is both complete and polished.
+
+# Implementation Side Note
+
+The comments with the `#NOTE` mark were done in purpose and only because of the test project.
+
+## Seed data and explore in console
+```
+rails db:drop db:create db:migrate
+rails db:seed
+rails console
+```
+
+## Run tests and check coverage
+```
+bundle exec rspec
+open coverage/index.html
+```
+
+## Code quality checks
+```
+bundle exec rspec
+bundle exec rubocop
+bundle exec brakeman
+```
