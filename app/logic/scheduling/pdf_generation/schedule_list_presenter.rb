@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Schedules
+module Scheduling
   module PdfGeneration
     class ScheduleListPresenter
       DEFAULT_EMPTY_LIST = [].freeze

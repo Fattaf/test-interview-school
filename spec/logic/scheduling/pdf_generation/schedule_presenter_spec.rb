@@ -2,14 +2,14 @@
 
 require 'rails_helper'
 
-RSpec.describe Schedules::PdfGeneration::SchedulePresenter do
+RSpec.describe Scheduling::PdfGeneration::SchedulePresenter do
   let(:presenter)         { described_class.new(schedule:) }
 
   let(:connected_teacher) { connected_section.teacher }
   let(:connected_room)    { connected_section.classroom }
   let(:connected_subject) { connected_section.subject }
 
-  let(:connected_section) { create(:section, day_of_week: 'Monday', start_time: '09:00', end_time: '10:30') }
+  let(:connected_section) { create(:section, day_of_week: :monday, start_time: '09:00', end_time: '10:30') }
   let(:schedule)          { create(:schedule, section: connected_section) }
 
   describe '#subject_name' do
@@ -64,7 +64,7 @@ RSpec.describe Schedules::PdfGeneration::SchedulePresenter do
     subject { presenter.time_line }
 
     let(:expected) do
-      "#{connected_section.day_of_week}, " \
+      "#{connected_section.day_of_week.capitalize}, " \
         "#{connected_section.start_time.strftime('%H:%M')} - " \
         "#{connected_section.end_time.strftime('%H:%M')}"
     end

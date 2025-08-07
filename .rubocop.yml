@@ -17,12 +17,16 @@ AllCops:
     - db/seeds.rb
     - db/migrate/*
 
-Style/Documentation:
-  Enabled: false
+Lint/UselessAccessModifier:
+  Exclude:
+    - app/logic/schedules.rb
 
 Metrics/BlockLength:
   Exclude:
     - 'spec/**/*'
+
+Style/Documentation:
+  Enabled: false
 
 RSpec/MultipleMemoizedHelpers:
   Enabled: false

@@ -2,9 +2,9 @@
 
 require 'rails_helper'
 
-RSpec.describe Schedules::PdfGeneration::PdfTemplate do
-  let(:section_a)     { create(:section, day_of_week: 'Monday', start_time: '09:00', end_time: '10:30') }
-  let(:section_b)     { create(:section, day_of_week: 'Tuesday', start_time: '11:00', end_time: '12:30') }
+RSpec.describe Scheduling::PdfGeneration::PdfTemplate do
+  let(:section_a)     { create(:section, day_of_week: :monday, start_time: '09:00', end_time: '10:30') }
+  let(:section_b)     { create(:section, day_of_week: :tuesday, start_time: '11:00', end_time: '12:30') }
 
   let(:schedule_a)    { create(:schedule, section: section_a) }
   let(:schedule_b)    { create(:schedule, section: section_b) }
@@ -16,7 +16,7 @@ RSpec.describe Schedules::PdfGeneration::PdfTemplate do
     subject { pdf_content(generated_pdf) }
 
     let(:generated_pdf)  { described_class.new(presenter_list:).generate }
-    let(:presenter_list) { Schedules::PdfGeneration::ScheduleListPresenter.new(schedule_list:, student:) }
+    let(:presenter_list) { Scheduling::PdfGeneration::ScheduleListPresenter.new(schedule_list:, student:) }
 
     context 'when fulfilled presenter_list passed' do
       it 'adds headers' do
@@ -28,7 +28,7 @@ RSpec.describe Schedules::PdfGeneration::PdfTemplate do
       end
 
       it 'includes schedule data for first section' do
-        expect(subject).to include(section_a.day_of_week)
+        expect(subject).to include(section_a.day_of_week.capitalize)
         expect(subject).to include(section_a.start_time.strftime('%H:%M'))
         expect(subject).to include(section_a.end_time.strftime('%H:%M'))
         expect(subject).to include(schedule_a.section.subject.name)
@@ -38,7 +38,7 @@ RSpec.describe Schedules::PdfGeneration::PdfTemplate do
       end
 
       it 'includes schedule data for second section' do
-        expect(subject).to include(section_b.day_of_week)
+        expect(subject).to include(section_b.day_of_week.capitalize)
         expect(subject).to include(section_b.start_time.strftime('%H:%M'))
         expect(subject).to include(section_b.end_time.strftime('%H:%M'))
         expect(subject).to include(schedule_b.section.subject.name)

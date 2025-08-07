@@ -2,7 +2,7 @@
 
 require 'prawn/table'
 
-module Schedules
+module Scheduling
   module PdfGeneration
     class PdfTemplate
       DEFAULT_NO_INFO_MESSAGE = 'N/A'

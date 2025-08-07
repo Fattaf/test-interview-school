@@ -2,11 +2,11 @@
 
 require 'rails_helper'
 
-RSpec.describe Schedules::PdfGeneration::ScheduleListPresenter do
+RSpec.describe Scheduling::PdfGeneration::ScheduleListPresenter do
   let(:presenter)     { described_class.new(schedule_list:, student:) }
 
-  let(:section_a)     { create(:section, day_of_week: 'Monday', start_time: '09:00', end_time: '10:30') }
-  let(:section_b)     { create(:section, day_of_week: 'Tuesday', start_time: '11:00', end_time: '12:30') }
+  let(:section_a)     { create(:section, day_of_week: :monday, start_time: '09:00', end_time: '10:30') }
+  let(:section_b)     { create(:section, day_of_week: :tuesday, start_time: '11:00', end_time: '12:30') }
 
   let(:schedule_a)    { create(:schedule, section: section_a) }
   let(:schedule_b)    { create(:schedule, section: section_b) }
@@ -31,7 +31,7 @@ RSpec.describe Schedules::PdfGeneration::ScheduleListPresenter do
 
     context 'when schedules is filled' do
       it { is_expected.to be_an(Array) }
-      it { is_expected.to all(be_a(Schedules::PdfGeneration::SchedulePresenter)) }
+      it { is_expected.to all(be_a(Scheduling::PdfGeneration::SchedulePresenter)) }
       it { is_expected.to have_attributes(size: 2) }
     end
 

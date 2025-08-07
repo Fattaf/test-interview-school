@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module Schedules
+module Scheduling
   module PdfGeneration
     class SchedulePresenter
       def initialize(schedule:)
@@ -15,7 +15,7 @@ module Schedules
       def time_line
         return if section.blank?
 
-        "#{section.day_of_week}, #{start_time} - #{end_time}"
+        "#{day_of_week}, #{start_time} - #{end_time}"
       end
 
       private
@@ -24,6 +24,10 @@ module Schedules
 
       delegate :section,                       to: :schedule, allow_nil: true
       delegate :classroom, :teacher, :subject, to: :section,  allow_nil: true
+
+      def day_of_week
+        section.day_of_week.capitalize
+      end
 
       def start_time
         section.start_time.strftime('%H:%M')

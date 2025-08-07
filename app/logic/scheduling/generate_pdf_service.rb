@@ -1,7 +1,13 @@
 # frozen_string_literal: true
 
-module Schedules
+module Scheduling
   class GeneratePdfService
+    #
+    # NOTE:
+    #   The original idea was to generate here a pdf file and send it via the email.
+    #   I decided to stop on generating content only, because of the lack of time.
+    #   Also, (on my humble opinion) it's a bit more flexible stop-point.
+    #
     def self.generate_pdf(args)
       new(**args).call
     end
@@ -21,9 +27,6 @@ module Schedules
 
     attr_reader :student
 
-    #
-    # FIXME: ordering by day_of_week will not do the work properly!
-    #
     def fetch_schedules
       student.schedules
              .includes(section: %i[subject teacher classroom])
