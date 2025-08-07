@@ -46,7 +46,7 @@ sections_data = [
     teacher: Teacher.first,
     subject: Subject.first,
     classroom: Classroom.first,
-    day_of_week: "Monday",
+    day_of_week: 1,
     start_time: "09:00",
     end_time: "10:30"
   },
@@ -54,7 +54,7 @@ sections_data = [
     teacher: Teacher.last,
     subject: Subject.last,
     classroom: Classroom.last,
-    day_of_week: "Tuesday",
+    day_of_week: 2,
     start_time: "10:00",
     end_time: "11:30"
   }

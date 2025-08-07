@@ -7,6 +7,6 @@ FactoryBot.define do
     association :classroom
     start_time  { '08:00' }
     end_time    { '08:50' }
-    day_of_week { Section::WORKING_DAYS.sample }
+    day_of_week { Section.day_of_weeks.keys.sample }
   end
 end

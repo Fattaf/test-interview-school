@@ -6,7 +6,7 @@ class CreateSections < ActiveRecord::Migration[7.1]
       t.references :classroom, null: false, foreign_key: true
       t.time :start_time, null: false
       t.time :end_time, null: false
-      t.string :day_of_week, null: false
+      t.integer :day_of_week, null: false
 
       t.timestamps
     end

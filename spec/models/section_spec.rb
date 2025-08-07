@@ -14,7 +14,12 @@ RSpec.describe Section, type: :model do
 
   describe 'validations' do
     it { is_expected.to validate_presence_of(:start_time) }
-    it { is_expected.to validate_inclusion_of(:day_of_week).in_array(described_class::WORKING_DAYS) }
+
+    it 'defines enum for day_of_week' do
+      expect(subject)
+        .to define_enum_for(:day_of_week)
+        .with_values(monday: 0, tuesday: 1, wednesday: 2, thursday: 3, friday: 4)
+    end
 
     it { is_expected.to validate_presence_of(:end_time) }
     it { is_expected.to validate_presence_of(:day_of_week) }
