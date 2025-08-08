@@ -70,4 +70,5 @@ RSpec.configure do |config|
   # config.filter_gems_from_backtrace("gem name")
 
   config.include TestHelpers::PdfHelper
+  config.include TestHelpers::SubjectTestHelper
 end

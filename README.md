@@ -20,6 +20,9 @@ Do not spend more than 4 hours implementing the goals above. It's not mandatory 
 
 The comments with the `#NOTE` mark were done in purpose and only because of the test project.
 
+## Not implemented because of lack of the time
+- controllers for API, but public methods from `app/logic/scheduling.rb` should be using there.
+
 ## Seed data and explore in console
 ```
 rails db:drop db:create db:migrate
